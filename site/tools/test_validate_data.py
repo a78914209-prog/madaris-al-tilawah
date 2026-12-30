@@ -20,6 +20,8 @@ class MadarisDataTests(unittest.TestCase):
 
     def test_source_list_inventory_and_confirmed_duplicate_are_preserved(self):
         self.assertEqual(len(self.rows), 96)
+        self.assertEqual(self.rows[8]["name"], "احمد احمد نعینع")
+        self.assertIn("احمد نعینع", self.rows[8]["aliases"])
         self.assertEqual([row["index"] for row in self.rows], list(range(1, 97)))
         by_index = {row["index"]: row["name"] for row in self.rows}
         self.assertEqual(by_index[43], "شیخ محمد الصیفی")
