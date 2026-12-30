@@ -27,6 +27,9 @@ jobs:
         with:
           python-version: "3.12"
 
+      - name: Restore source files if needed
+        run: python site/tools/unpack_sources.py
+
       - name: Validate data and source references
         run: python site/tools/validate_data.py site/data.json
 
