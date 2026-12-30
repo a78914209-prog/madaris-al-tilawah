@@ -1,0 +1,76 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "Madaris reciter research records",
+  "description": "Structural contract for site/data.json. Cross-field source-ID integrity is additionally checked by validate_data.py.",
+  "type": "array",
+  "items": { "$ref": "#/$defs/record" },
+  "$defs": {
+    "dateOrNull": { "type": ["string", "null"], "format": "date" },
+    "httpUrl": { "type": "string", "format": "uri", "pattern": "^https?://" },
+    "record": {
+      "type": "object",
+      "required": ["index", "name", "aliases", "claims", "sources", "recordings"],
+      "properties": {
+        "index": { "type": "integer", "minimum": 1 },
+        "same_person_as": { "type": "integer", "minimum": 1 },
+        "identity_note": { "type": "string", "minLength": 1 },
+        "name": { "type": "string", "minLength": 1 },
+        "aliases": { "type": "array", "items": { "type": "string", "minLength": 1 } },
+        "claims": { "type": "array", "items": { "$ref": "#/$defs/claim" } },
+        "sources": { "type": "array", "items": { "$ref": "#/$defs/source" } },
+        "recordings": { "type": "array", "items": { "$ref": "#/$defs/recording" } }
+      },
+      "additionalProperties": false
+    },
+    "claim": {
+      "type": "object",
+      "required": ["section", "fa", "ar", "en", "confidence", "source_ids"],
+      "properties": {
+        "section": { "enum": ["identity", "biography", "career", "legacy"] },
+        "fa": { "type": "string", "minLength": 1 },
+        "ar": { "type": "string", "minLength": 1 },
+        "en": { "type": "string", "minLength": 1 },
+        "confidence": { "enum": ["confirmed", "supported", "disputed"] },
+        "source_ids": { "type": "array", "items": { "type": "string", "minLength": 1 }, "uniqueItems": true }
+      },
+      "additionalProperties": false
+    },
+    "source": {
+      "type": "object",
+      "required": ["id", "title", "publisher", "language", "date", "url", "type", "accessed", "credibility"],
+      "properties": {
+        "id": { "type": "string", "minLength": 1 },
+        "title": { "type": "string", "minLength": 1 },
+        "publisher": { "type": "string", "minLength": 1 },
+        "language": { "enum": ["fa", "ar", "en"] },
+        "date": { "$ref": "#/$defs/dateOrNull" },
+        "url": { "$ref": "#/$defs/httpUrl" },
+        "type": { "type": "string", "minLength": 1 },
+        "accessed": { "type": "string", "format": "date" },
+        "credibility": { "type": "string", "minLength": 1 }
+      },
+      "additionalProperties": false
+    },
+    "recording": {
+      "type": "object",
+      "required": ["title", "url", "duration", "publisher", "surah", "verses", "recitation", "event_place", "event_date", "authenticity", "rights", "catalogue_api", "rights_source", "provider_page"],
+      "properties": {
+        "title": { "type": "string", "minLength": 1 },
+        "url": { "anyOf": [{ "$ref": "#/$defs/httpUrl" }, { "type": "null" }] },
+        "duration": { "type": "string", "minLength": 1 },
+        "publisher": { "type": "string", "minLength": 1 },
+        "surah": { "type": "integer", "minimum": 1, "maximum": 114 },
+        "verses": { "type": "string", "minLength": 1 },
+        "recitation": { "type": "string", "minLength": 1 },
+        "event_place": { "type": ["string", "null"] },
+        "event_date": { "$ref": "#/$defs/dateOrNull" },
+        "authenticity": { "type": "string", "minLength": 1 },
+        "rights": { "type": "string", "minLength": 1 },
+        "catalogue_api": { "anyOf": [{ "$ref": "#/$defs/httpUrl" }, { "type": "null" }] },
+        "rights_source": { "anyOf": [{ "$ref": "#/$defs/httpUrl" }, { "type": "null" }] },
+        "provider_page": { "anyOf": [{ "$ref": "#/$defs/httpUrl" }, { "type": "null" }] }
+      },
+      "additionalProperties": false
+    }
+  }
+}
