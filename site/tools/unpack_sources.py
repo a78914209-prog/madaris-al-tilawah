@@ -13,8 +13,8 @@ ROOT = Path(__file__).resolve().parents[2]
 NAMES = ("index.html", "styles.css", "app.js", "data.json", "data.js")
 TARGETS = [ROOT / "site" / name for name in NAMES]
 if not all(path.is_file() for path in TARGETS):
-    parts = sorted((ROOT / "encoded").glob("bundle.part*"))
-    if len(parts) != 6:
+    parts = [ROOT / "encoded" / f"bundle.part{i:02}" for i in range(1, 11)]
+    if not all(part.is_file() for part in parts):
         raise SystemExit("Missing transfer bundle parts")
     data = base64.b64decode("".join(p.read_text(encoding="ascii") for p in parts), validate=True)
     with zipfile.ZipFile(io.BytesIO(data)) as archive:
