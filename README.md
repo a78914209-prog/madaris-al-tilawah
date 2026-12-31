@@ -4,8 +4,8 @@ A developing, sourced encyclopedia of Quran reciters. All 96 original roster row
 
 The site interface, research tools and documentation are under `site/`; the GitHub Pages workflow is under `.github/workflows/`.
 
-## Temporary source-transfer workaround
+## Verified source package
 
-A file-transfer limitation required bundling the five runtime/data files as six `encoded/bundle.part*` text fragments. They are not encryption. The workflow reconstructs the exact files before validation and deployment. To restore them locally, run `python site/tools/unpack_sources.py`. For normal editing and code review, restore and commit the human-readable files, then remove the fragments once they are no longer needed. Never put secrets in this public repository.
+The complete V2 release is checked in as a checksum-verified archive in `v2-work/release-transfer/`. The Pages workflow restores its exact allow-listed files with `python site/tools/restore_v2_release.py` before validation and deployment. The smaller `encoded/bundle.part*` package is a fallback containing only the seven browser runtime files; restore it locally only when those files are absent with `python site/tools/unpack_sources.py`. Both packages are plain Base64 transport fragments, not encryption. Never put secrets in this public repository.
 
 Sources exist for some claims, but inclusion of a citation is not a guarantee of correctness, and most entries await further research. Audio rights require separate verification.
