@@ -4,7 +4,7 @@
 
 The site is static. The workflow runs the offline validator, its regression tests, and JavaScript syntax checks on pushes and pull requests. It deploys only after a successful run on the repository's **default branch** (or a manual run on that branch). Pull requests never deploy.
 
-The uploaded artifact is an explicit allow-list: `index.html`, `styles.css`, `app.js`, and `data.js` from `site/`. It does not upload the validator, tests, schema, research notes, `data.json`, or the repository's other files. `data.js` is required by the browser and is public; put only material intended for public viewing in it. A public Pages site is not made private by keeping its source repository private.
+The upload is the complete static site built into `_site/`: named landing pages, all 96 direct profile routes, shared styles and scripts, public `data.json`, and the sitemap/404 page. The builder first requires `data.js` to match `data.json`; both are public and should contain only material intended for public viewing. Source validators, tests and the release archive are not uploaded. A public Pages site is not made private by keeping its source repository private.
 
 Local asset references in `index.html` are relative, so they work on a project site below `https://OWNER.github.io/REPOSITORY/` as well as at a user/organization site root. Do not change them to root-absolute paths such as `/app.js` unless the deployment model is deliberately changed.
 
