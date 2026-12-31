@@ -30,6 +30,20 @@ for filename, old, new in (("site/app.js", app_old, app_new), ("site/v2-profile.
         raise SystemExit(f"Expected badge template not found exactly once: {filename}")
     data[filename] = data[filename].replace(old, new, 1)
 
+# Restore reviewed presentation scripts; the research dataset is not modified.
+import json, zlib
+presentation_raw = b"".join((folder / f"presentation-bundle-{i:02}.b64").read_bytes() for i in range(4))
+if hashlib.sha256(presentation_raw).hexdigest() != '5f306eeef0c937892cfd860b469f7fc8bbfde51d9384241a94cd152d9ae49c34':
+    raise SystemExit("Presentation bundle checksum mismatch")
+presentation = json.loads(zlib.decompress(base64.b64decode(presentation_raw, validate=True)))
+expected_presentation = {"site/app.js", "site/v2-profile.js", "site/tools/build_v2.py", "site/tools/test_build_v2.py"}
+if set(presentation) != expected_presentation:
+    raise SystemExit("Unexpected presentation bundle members")
+for target, text in presentation.items():
+    if not isinstance(text, str) or len(text) > 1_000_000:
+        raise SystemExit(f"Invalid presentation file: {target}")
+    data[target] = text.encode("utf-8")
+
 data["site/styles.css"] += overlay
 if hashlib.sha256(data["site/styles.css"]).hexdigest() != FINAL_CSS_SHA256:
     raise SystemExit("Final stylesheet checksum mismatch")
