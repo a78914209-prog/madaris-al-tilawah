@@ -18,7 +18,7 @@ from urllib.parse import urlsplit
 
 DEFAULT_DATA = Path(__file__).resolve().parents[1] / "data.json"
 CONFIDENCE = {"confirmed", "supported", "disputed"}
-SECTIONS = {"identity", "biography", "career", "legacy"}
+SECTIONS = {"identity", "biography", "career", "legacy", "style"}
 LANGS = {"fa", "ar", "en"}
 SOURCE_KEYS = {"id", "title", "publisher", "language", "date", "url", "type", "accessed", "credibility"}
 CLAIM_KEYS = {"section", "fa", "ar", "en", "confidence", "source_ids"}
@@ -195,9 +195,11 @@ def validate(data: Any) -> tuple[list[str], list[str]]:
                 errors.append(f"{rw}: missing required field {key!r}")
             for key in recording.keys() - RECORDING_KEYS:
                 warnings.append(f"{rw}: unfamiliar recording field {key!r}; review schema drift")
-            for key in ("title", "duration", "publisher", "verses", "recitation", "authenticity", "rights"):
+            for key in ("title", "publisher", "verses", "recitation", "authenticity", "rights"):
                 if not _is_text(recording.get(key)):
                     errors.append(f"{rw}.{key}: expected non-empty string")
+            if recording.get("duration") is not None and not _is_text(recording.get("duration")):
+                errors.append(f"{rw}.duration: expected non-empty string or null (unknown/unavailable)")
             for key in ("url", "catalogue_api", "rights_source", "provider_page"):
                 if not _valid_url(recording.get(key), nullable=True):
                     errors.append(f"{rw}.{key}: expected absolute HTTP(S) URL or null")
