@@ -40,3 +40,16 @@ node --check site/data.js
 ```
 
 The validator intentionally reports research-gap warnings without failing the deployment; structural/citation errors and failed regression tests block it. A passing result is not independent fact-checking or publication approval. See [RESEARCH-REVIEW.md](RESEARCH-REVIEW.md) for the research protocol.
+
+## Refreshing the checked-in release package
+
+The Pages workflow restores the checksummed source archive before validation. Any reviewed changes to allow-listed runtime or test files must therefore be repackaged, or the workflow would restore the older copy over them. From the repository root, after making the source changes, run:
+
+```sh
+python site/tools/package_v2_release.py
+python site/tools/restore_v2_release.py
+python -m unittest discover -s site/tools -p 'test_*.py' -v
+python site/tools/build_v2.py --output /tmp/madaris-site-check
+```
+
+The packager reads only the allow-list in `restore_v2_release.py` and regenerates `v2-work/release-transfer/manifest.json` plus its numbered fragments. Review the source changes and package diff together; do not publish the generated package until the restore, tests, and static build pass. No commit, push, or deployment is performed by these local commands.
