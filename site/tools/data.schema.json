@@ -70,6 +70,9 @@
           "items": {
             "$ref": "#/$defs/recording"
           }
+        },
+        "presentation": {
+          "$ref": "#/$defs/presentation"
         }
       },
       "additionalProperties": false
@@ -178,6 +181,26 @@
       },
       "additionalProperties": false
     },
+    "presentationText": {
+      "type": "object",
+      "required": ["fa", "ar", "en", "source_ids"],
+      "properties": {
+        "fa": {"type": "string", "minLength": 1},
+        "ar": {"type": "string", "minLength": 1},
+        "en": {"type": "string", "minLength": 1},
+        "source_ids": {"type": "array", "items": {"type": "string", "minLength": 1}, "uniqueItems": true}
+      },
+      "additionalProperties": false
+    },
+    "presentation": {
+      "type": "object",
+      "required": ["introduction", "style"],
+      "properties": {
+        "introduction": {"$ref": "#/$defs/presentationText"},
+        "style": {"$ref": "#/$defs/presentationText"}
+      },
+      "additionalProperties": false
+    },
     "recording": {
       "type": "object",
       "required": [
@@ -281,7 +304,10 @@
               "type": "null"
             }
           ]
-        }
+        },
+        "official_source": {"type": "string"},
+        "official_source_verified": {"type": "boolean"},
+        "source_ids": {"type": "array", "items": {"type": "string", "minLength": 1}, "uniqueItems": true}
       },
       "additionalProperties": false
     }
