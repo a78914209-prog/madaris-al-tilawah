@@ -27,6 +27,7 @@ FILES = (
     "site/data.js",
     "site/v2-profile.js",
     "site/v2-research.js",
+    "site/README.md",
     "site/tools/build_v2.py",
     "site/tools/unpack_sources.py",
     "site/tools/validate_data.py",
