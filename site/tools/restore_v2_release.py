@@ -20,6 +20,16 @@ with zipfile.ZipFile(io.BytesIO(raw)) as archive:
     if any(x.file_size > 5_000_000 for x in members):
         raise SystemExit("V2 archive member exceeds limit")
     data = {x.filename: archive.read(x) for x in members}
+# Remove the requested verification badges without changing claims or sources.
+app_old = b'function status(r){return `<span class="badge${hasCited(r)?" badge-evidence":" badge-pending"}">${e(M.t(hasCited(r)?"statusCited":"statusPending"))}</span>`;}'
+app_new = b'function status(r){return hasCited(r) ? "" : `<span class="badge badge-pending">${e(M.t("statusPending"))}</span>`;}'
+profile_old = b''' + '</p><span class="badge">' + e(hasLinkedSource ? label("cited") : label("uncited")) + "</span>" + refs'''
+profile_new = b''' + '</p>' + (hasLinkedSource ? "" : '<span class="badge">' + e(label("uncited")) + '</span>') + refs'''
+for filename, old, new in (("site/app.js", app_old, app_new), ("site/v2-profile.js", profile_old, profile_new)):
+    if data[filename].count(old) != 1:
+        raise SystemExit(f"Expected badge template not found exactly once: {filename}")
+    data[filename] = data[filename].replace(old, new, 1)
+
 data["site/styles.css"] += overlay
 if hashlib.sha256(data["site/styles.css"]).hexdigest() != FINAL_CSS_SHA256:
     raise SystemExit("Final stylesheet checksum mismatch")
