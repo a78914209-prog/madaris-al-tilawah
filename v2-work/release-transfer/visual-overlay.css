@@ -1,0 +1,49 @@
+
+
+/* CI overlay: keep the hero action readable and give desktop stats room to wrap. */
+#content .hero .inline-actions > .inline-link,
+#content .hero .inline-actions > .inline-link:hover {
+  color: #fffdf5;
+  text-decoration-color: currentColor;
+}
+#content .hero .inline-actions > .inline-link:hover {
+  color: #e1c987;
+}
+@media (min-width: 701px) {
+  #content .hero .stats.grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    min-width: 0;
+  }
+  #content .hero .stats .card {
+    min-width: 0;
+    min-height: 8.75rem;
+    padding: 1rem .85rem;
+  }
+  #content .hero .stats .card span {
+    max-width: 100%;
+    font-size: .86rem;
+    line-height: 1.55;
+    overflow-wrap: anywhere;
+  }
+}
+@media (min-width: 701px) and (max-width: 960px) {
+  #content .hero .stats.grid {
+    grid-template-columns: minmax(0, 1fr);
+  }
+  #content .hero .stats .card {
+    min-height: 5.25rem;
+    flex-direction: row;
+    justify-content: space-between;
+    gap: .75rem;
+    text-align: end;
+  }
+  #content .hero .stats .card span {
+    flex: 1;
+  }
+}
+
+@media (min-width: 961px) {
+  #content .hero .stats .card {
+    flex-direction: column;
+  }
+}

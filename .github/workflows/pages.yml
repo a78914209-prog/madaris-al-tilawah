@@ -27,25 +27,36 @@ jobs:
         with:
           python-version: "3.12"
 
-      - name: Restore source files if needed
+      - name: Restore and verify V2 transfer
+        run: python site/tools/restore_v2_release.py
+
+      - name: Restore complete runtime sources if needed
         run: python site/tools/unpack_sources.py
 
       - name: Validate data and source references
         run: python site/tools/validate_data.py site/data.json
 
-      - name: Run validator regression tests
+      - name: Run regression tests
         run: python -m unittest discover -s site/tools -p 'test_*.py' -v
 
       - name: Check JavaScript syntax
         run: |
-          node --check site/app.js
           node --check site/data.js
+          node --check site/v2-profile.js
+          node --check site/v2-research.js
+          node --check site/app.js
 
-      - name: Stage public runtime files only
+      - name: Build complete static V2 site
+        run: python site/tools/build_v2.py
+
+      - name: Verify generated Pages routes
         run: |
-          mkdir -p _site
-          cp site/index.html site/styles.css site/app.js site/data.js _site/
           test -s _site/index.html
+          test -s _site/directory/index.html
+          test -s _site/methodology/index.html
+          test -s _site/reciters/096/index.html
+          test -s _site/404.html
+          test -s _site/sitemap.xml
 
       - name: Upload Pages artifact
         uses: actions/upload-pages-artifact@v4
@@ -54,7 +65,7 @@ jobs:
 
   deploy:
     name: Deploy Pages
-    if: ${{ github.event_name != 'pull_request' && github.ref_name == github.event.repository.default_branch }}
+    if: ${{ github.event_name != 'pull_request' && github.ref == 'refs/heads/main' }}
     needs: validate
     runs-on: ubuntu-latest
     permissions:
