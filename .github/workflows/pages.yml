@@ -47,7 +47,9 @@ jobs:
           node --check site/app.js
 
       - name: Build complete static V2 site
-        run: python site/tools/build_v2.py
+        run: |
+          python site/tools/build_v2.py
+          python site/tools/apply_visual_refinement.py
 
       - name: Verify generated Pages routes
         run: |
