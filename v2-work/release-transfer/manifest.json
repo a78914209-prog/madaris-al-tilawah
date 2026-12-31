@@ -1,0 +1,20 @@
+{
+  "files": [
+    "site/index.html",
+    "site/styles.css",
+    "site/app.js",
+    "site/data.json",
+    "site/data.js",
+    "site/v2-profile.js",
+    "site/v2-research.js",
+    "site/tools/build_v2.py",
+    "site/tools/unpack_sources.py",
+    "site/tools/validate_data.py",
+    "site/tools/data.schema.json",
+    "site/tools/test_build_v2.py",
+    "site/tools/test_unpack_sources.py",
+    "site/tools/test_validate_data.py"
+  ],
+  "parts": 34,
+  "zip_sha256": "da4f988f14fd2f796078430e5b2e8e28f899d4c0d6edf2ceff0517ad0895619d"
+}
