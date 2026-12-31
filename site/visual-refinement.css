@@ -87,3 +87,9 @@ html[data-theme="dark"] .site-header .lang-button.is-active { background:#c6d7c4
   .site-header .header-inner.nav > :is(.mobile-toggle,.theme-toggle,.language-switch) { grid-column:auto; grid-row:auto; }
 }
 html[data-theme="dark"] .site-header .brand-copy strong { color:#f2f4ec; }
+
+/* Follow-up accessibility and search fixes from the independent review. */
+.home-search .suggestions { overflow-y:auto; overscroll-behavior:contain; }
+.site-header .lang-button { font-size:.8rem; min-height:2.75rem; }
+.site-header :is(a,button):focus-visible, #content :is(a,button,input,select,textarea):focus-visible { outline:3px solid #a67114; outline-offset:2px; }
+html[data-theme="dark"] .site-header :is(a,button):focus-visible, html[data-theme="dark"] #content :is(a,button,input,select,textarea):focus-visible { outline-color:#f2d58b; }
