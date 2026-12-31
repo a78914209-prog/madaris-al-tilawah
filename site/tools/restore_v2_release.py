@@ -3,14 +3,14 @@ import base64, io, zipfile, hashlib
 ROOT = Path(__file__).resolve().parents[2]
 PARTS = 34
 SHA256 = 'da4f988f14fd2f796078430e5b2e8e28f899d4c0d6edf2ceff0517ad0895619d'
-OVERLAY_SHA256 = '509b8c26a36b38aa8118270d00ea26bd14340cd92b53fbe89008db016ad31ca2'
-FINAL_CSS_SHA256 = 'd29e2aafe706dbe3deaa35ed74bc46e981239413121801f7e6136878d581e673'
+OVERLAY_SHA256 = 'e966f722b1853e1a107358c0def6306911bca29b7be4723689b28ad473564f97'
+FINAL_CSS_SHA256 = 'd783cd7791d25fca5db27b04c0472cb5cf2af4e6b2a986b21e61abc6fd70ba02'
 EXPECTED = set(['site/index.html', 'site/styles.css', 'site/app.js', 'site/data.json', 'site/data.js', 'site/v2-profile.js', 'site/v2-research.js', 'site/tools/build_v2.py', 'site/tools/unpack_sources.py', 'site/tools/validate_data.py', 'site/tools/data.schema.json', 'site/tools/test_build_v2.py', 'site/tools/test_unpack_sources.py', 'site/tools/test_validate_data.py'])
 folder = ROOT / "v2-work" / "release-transfer"
 raw = base64.b64decode("".join((folder / f"part-{i:03}").read_text(encoding="ascii") for i in range(PARTS)), validate=True)
 if hashlib.sha256(raw).hexdigest() != SHA256:
     raise SystemExit("Transfer package checksum mismatch")
-overlay = (folder / "visual-overlay.css").read_bytes()
+overlay = (folder / "visual-overlay.css").read_bytes() + (folder / "visual-overlay-2.css").read_bytes()
 if hashlib.sha256(overlay).hexdigest() != OVERLAY_SHA256:
     raise SystemExit("CSS overlay checksum mismatch")
 with zipfile.ZipFile(io.BytesIO(raw)) as archive:
